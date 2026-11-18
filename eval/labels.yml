@@ -1,0 +1,18 @@
+# Which findings a security engineer should fix first, labeled by hand BEFORE
+# looking at the queue's ranking, using three written criteria:
+#   A. Reachable from the internet AND lets an attacker read client data or take over accounts
+#   B. On CISA's Known Exploited Vulnerabilities list
+#   C. Code execution or credential exposure inside money movement
+# Everything else is "fix on schedule". These labels are the author's judgment,
+# not ground truth from a real incident history (see README, Limitations).
+fix_first:
+  advisor-tools:langflow: B
+  client-portal:REVIEW-AUTHZ-01: A
+  client-portal:B608: A
+  client-portal:B201: A
+  client-portal:SECRET: A    # session key lets anyone forge a signed-in session
+  client-portal:werkzeug: A  # includes debugger and path traversal advisories
+  money-movement:SECRET: C
+  money-movement:B301: C
+  money-movement:pyyaml: C   # full_load code execution, and the service calls yaml.load
+  money-movement:B501: C     # ledger API key sent over unverified TLS

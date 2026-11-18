@@ -1,0 +1,44 @@
+name: Security scan
+
+# Re-runs the real scanners against targets/ and refreshes threat intel.
+# Runs weekly and on demand (Actions tab > Security scan > Run workflow).
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Run Bandit, detect-secrets and pip-audit
+        run: python -m remediation_queue scan
+      - name: Refresh CISA KEV and GitHub advisory severities
+        run: python scripts/refresh_intel.py
+      - name: Score and rank
+        run: python -m remediation_queue build
+      - name: Release gate decision per service
+        run: |
+          echo '## Top of the queue' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m remediation_queue show --top 10 >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo '## Release gate' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m remediation_queue gate --report >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload raw scanner output and queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: scan-results
+          path: |
+            data/scans/
+            data/intel/ghsa.json
+            docs/data/queue.json

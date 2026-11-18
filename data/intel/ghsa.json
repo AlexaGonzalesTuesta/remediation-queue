@@ -1,0 +1,476 @@
+{
+ "GHSA-29vq-49wr-vm6x": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-67"
+  ],
+  "summary": " Werkzeug safe_join() allows Windows special device names"
+ },
+ "GHSA-2g68-c3qc-8985": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-352"
+  ],
+  "summary": "Werkzeug debugger vulnerable to remote execution when interacting with attacker controlled domain"
+ },
+ "GHSA-2xpw-w6gg-jr37": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-409"
+  ],
+  "summary": "urllib3 streaming API improperly handles highly compressed data"
+ },
+ "GHSA-34jh-p97f-mpxf": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-669"
+  ],
+  "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects"
+ },
+ "GHSA-3645-fxcv-hqr4": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-94"
+  ],
+  "summary": "Langflow has Remote Code Execution in CSV Agent"
+ },
+ "GHSA-38jv-5279-wg99": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-409"
+  ],
+  "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)"
+ },
+ "GHSA-4gv9-mp8m-592r": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-269"
+  ],
+  "summary": "Langflow Vulnerable to Privilege Escalation via CLI Superuser Creation (Post-RCE)"
+ },
+ "GHSA-577h-p2hh-v4mv": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-346"
+  ],
+  "summary": "Langflow CORS misconfiguration enables Account Takeover and RCE"
+ },
+ "GHSA-5993-7p27-66g5": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-918"
+  ],
+  "summary": "Langflow vulnerable to Server-Side Request Forgery"
+ },
+ "GHSA-5jjf-wcvf-923w": {
+  "severity": "LOW",
+  "cwe_ids": [
+   "CWE-256"
+  ],
+  "summary": "Langflow has an Information Leak through Incomplete API Key Redaction"
+ },
+ "GHSA-68rp-wp8r-4726": {
+  "severity": "LOW",
+  "cwe_ids": [
+   "CWE-524"
+  ],
+  "summary": "Flask session does not add `Vary: Cookie` header when accessed in some ways"
+ },
+ "GHSA-79ph-745m-6wxq": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-22"
+  ],
+  "summary": "Langflow: Path Traversal in Knowledge Bases API via Creation Endpoint"
+ },
+ "GHSA-7grx-3xcx-2xv5": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-284",
+   "CWE-639",
+   "CWE-862"
+  ],
+  "summary": "langflow has Unauthenticated IDOR on Image Downloads"
+ },
+ "GHSA-7hw8-6q6r-4276": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-613"
+  ],
+  "summary": "Langflow: Logout button does not clear session"
+ },
+ "GHSA-87hc-h4r5-73f7": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-67"
+  ],
+  "summary": " Werkzeug safe_join() allows Windows special device names with compound extensions"
+ },
+ "GHSA-8988-9cw3-xx77": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-295",
+   "CWE-440"
+  ],
+  "summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden"
+ },
+ "GHSA-8c4j-f57c-35cf": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-639",
+   "CWE-862"
+  ],
+  "summary": "Langflow: Authenticated Users Can Read, Modify, and Delete Any Flow via Missing Ownership Check"
+ },
+ "GHSA-8q59-q68h-6hv4": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-20"
+  ],
+  "summary": "Improper Input Validation in PyYAML"
+ },
+ "GHSA-8qpj-27x8-pwpq": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-266",
+   "CWE-94",
+   "CWE-95"
+  ],
+  "summary": "Langflow: PythonREPLComponent executes unsandboxed Python code, enabling authenticated RCE and privilege escalation"
+ },
+ "GHSA-9c59-2mvc-vfr8": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-639"
+  ],
+  "summary": "Langflow: IDOR/BOLA in Monitor API \u2014 Missing Ownership Enforcement on 7 Endpoints "
+ },
+ "GHSA-9hjg-9r4m-mvj7": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-522"
+  ],
+  "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs"
+ },
+ "GHSA-9jpj-cph8-w449": {
+  "severity": "LOW",
+  "cwe_ids": [
+   "CWE-312",
+   "CWE-313"
+  ],
+  "summary": "Langflow: Cleartext Storage of Authentication Settings in Project Creation Endpoint"
+ },
+ "GHSA-9whx-c884-c68q": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-22"
+  ],
+  "summary": "Langflow Knowledge Bases API is Vulnerable to Path Traversal"
+ },
+ "GHSA-9wx4-h78v-vm56": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-670"
+  ],
+  "summary": "Requests `Session` object does not verify requests after making first request with verify=False"
+ },
+ "GHSA-c5cp-vx83-jhqx": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-306"
+  ],
+  "summary": "Langflow Missing Authentication on Critical API Endpoints"
+ },
+ "GHSA-ccv6-r384-xp75": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-200",
+   "CWE-61"
+  ],
+  "summary": "Langflow: BaseFileComponent-based nodes arbitrary file read with RCE exploit"
+ },
+ "GHSA-cpwx-vrp4-4pq7": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-1336"
+  ],
+  "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method"
+ },
+ "GHSA-f43r-cc68-gpx4": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-610",
+   "CWE-73"
+  ],
+  "summary": "External Control of File Name or Path in Langflow"
+ },
+ "GHSA-f9vj-2wh5-fj8j": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-22"
+  ],
+  "summary": "Werkzeug safe_join not safe on Windows"
+ },
+ "GHSA-g22f-v6f7-2hrh": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-829"
+  ],
+  "summary": "Langflow affected by Remote Code Execution via validate_code() exec()"
+ },
+ "GHSA-g2j9-7rj2-gm6c": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-22",
+   "CWE-284",
+   "CWE-73",
+   "CWE-94"
+  ],
+  "summary": "Langflow has an Arbitrary File Write (RCE) via v2 API"
+ },
+ "GHSA-g4mx-q9vg-27p4": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-200"
+  ],
+  "summary": "urllib3's request body not stripped after redirect from 303 status changes request method to GET"
+ },
+ "GHSA-g6x2-hccm-hh4m": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-67"
+  ],
+  "summary": "Werkzeug safe_join() allows Windows special device names"
+ },
+ "GHSA-gc5v-m9x4-r6x2": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-377"
+  ],
+  "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function"
+ },
+ "GHSA-gh98-4phw-6fmw": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-639",
+   "CWE-862"
+  ],
+  "summary": "Langflow : Cross-user flow access and vertex execution via deprecated /api/v1/build/{flow_id}/vertices endpoints"
+ },
+ "GHSA-gm62-xv2j-4w53": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-770"
+  ],
+  "summary": "urllib3 allows an unbounded number of links in the decompression chain"
+ },
+ "GHSA-gmj6-6f8f-6699": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-150"
+  ],
+  "summary": "Jinja has a sandbox breakout through malicious filenames"
+ },
+ "GHSA-h5c8-rqwp-cp95": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-79"
+  ],
+  "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter"
+ },
+ "GHSA-h75v-3vvj-5mfj": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-79"
+  ],
+  "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter"
+ },
+ "GHSA-hgf8-39gv-g3f2": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-67"
+  ],
+  "summary": "Werkzeug safe_join() allows Windows special device names"
+ },
+ "GHSA-hrfv-mqp8-q5rw": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-400",
+   "CWE-787"
+  ],
+  "summary": "Werkzeug DoS: High resource usage when parsing multipart/form-data containing a large part with CR/LF character at the beginning"
+ },
+ "GHSA-j8f7-x8jm-wmm4": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-918"
+  ],
+  "summary": "Langflow: SSRF in URL-taking components (protection disabled by default / warn-only, not applied to RSS, SearXNG, Web Search, Home Assistant, Glean, Docling)"
+ },
+ "GHSA-j8r2-6x86-q33q": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-200"
+  ],
+  "summary": "Unintended leak of Proxy-Authorization header in requests"
+ },
+ "GHSA-jxw3-mjmx-3pqm": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-228"
+  ],
+  "summary": "Langflow: Weak Fernet Key via random.seed()"
+ },
+ "GHSA-m2qf-hxjv-5gpq": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-539"
+  ],
+  "summary": "Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header"
+ },
+ "GHSA-ph9w-r52h-28p7": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-22"
+  ],
+  "summary": "langflow: /profile_pictures/{folder_name}/{file_name} endpoint file reading"
+ },
+ "GHSA-pq67-6m6q-mj2v": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-601"
+  ],
+  "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation"
+ },
+ "GHSA-px8h-6qxv-m22q": {
+  "severity": "LOW",
+  "cwe_ids": [
+   "CWE-20"
+  ],
+  "summary": "Incorrect parsing of nameless cookies leads to __Host- cookies bypass"
+ },
+ "GHSA-q2x7-8rv6-6q7h": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-693"
+  ],
+  "summary": "Jinja has a sandbox breakout through indirect reference to format method"
+ },
+ "GHSA-q34m-jh98-gwm2": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-400"
+  ],
+  "summary": "Werkzeug possible resource exhaustion when parsing file data in forms"
+ },
+ "GHSA-qccp-gfcp-xxvc": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-200"
+  ],
+  "summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects"
+ },
+ "GHSA-qrpv-q767-xqq2": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-639"
+  ],
+  "summary": "Langflow: IDOR Vulnerability in `/api/v1/responses` Endpoint Allows Authenticated Attackers to Access Another User's Flow"
+ },
+ "GHSA-rcjh-r59h-gq37": {
+  "severity": "MEDIUM",
+  "cwe_ids": [
+   "CWE-73"
+  ],
+  "summary": "Langflow: Unauthenticated Shareable Playground arbitrary local or S3 file read"
+ },
+ "GHSA-rf6x-r45m-xv3w": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-639"
+  ],
+  "summary": "Langflow is Missing Ownership Verification in API Key Deletion (IDOR)"
+ },
+ "GHSA-rvqx-wpfh-mfx7": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-94"
+  ],
+  "summary": "Langflow Unauth RCE"
+ },
+ "GHSA-v5ff-9q35-q26f": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-94"
+  ],
+  "summary": "Langflow: Unauthenticated RCE in Shareable Playgrounds"
+ },
+ "GHSA-v66p-f7x3-4794": {
+  "severity": "LOW",
+  "cwe_ids": [
+   "CWE-74"
+  ],
+  "summary": "Langflow vulnerable to injection"
+ },
+ "GHSA-v798-mcc6-2m3m": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-94"
+  ],
+  "summary": "Langflow: Code Injection Vulnerability in Code Validation Endpoint"
+ },
+ "GHSA-v845-jxx5-vc9f": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-200"
+  ],
+  "summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects"
+ },
+ "GHSA-v8hw-mh8c-jxfc": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-94"
+  ],
+  "summary": "Langflow has Authenticated Code Execution in Agentic Assistant Validation"
+ },
+ "GHSA-vwmf-pq79-vjvx": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-306",
+   "CWE-94",
+   "CWE-95"
+  ],
+  "summary": "Unauthenticated Remote Code Execution in Langflow via Public Flow Build Endpoint"
+ },
+ "GHSA-vxq7-64xx-v4gw": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-770"
+  ],
+  "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory"
+ },
+ "GHSA-w794-rj3p-xv45": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-78"
+  ],
+  "summary": "Langflow: OS command injection (RCE) via arbitrary command in MCP stdio server configuration"
+ },
+ "GHSA-x223-p2gf-v735": {
+  "severity": "CRITICAL",
+  "cwe_ids": [
+   "CWE-200",
+   "CWE-306",
+   "CWE-400"
+  ],
+  "summary": "Langflow: Unauthenticated file upload leads to DoS (space exhaustion) and information leak"
+ },
+ "GHSA-xg9f-g7g7-2323": {
+  "severity": "HIGH",
+  "cwe_ids": [
+   "CWE-400",
+   "CWE-770"
+  ],
+  "summary": "High resource usage when parsing multipart form data with many fields"
+ }
+}

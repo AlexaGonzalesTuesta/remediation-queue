@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=7.0
+bandit>=1.7.5
+detect-secrets>=1.4.0
+pip-audit>=2.6.0

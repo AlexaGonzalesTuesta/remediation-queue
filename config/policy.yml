@@ -1,0 +1,58 @@
+# Remediation policy. Every number the queue uses lives here so a reviewer can
+# challenge it without reading code. These are example values, not Vanguard's.
+
+severity_points:
+  CRITICAL: 10
+  HIGH: 7
+  MEDIUM: 4
+  LOW: 1
+
+confidence_multiplier:
+  HIGH: 1.0
+  MEDIUM: 0.9
+  LOW: 0.8
+
+exposure_multiplier:
+  internet_facing: 1.5
+  internal: 1.0
+
+# Indexed by service criticality 1..5
+criticality_multiplier: [0.6, 0.8, 1.0, 1.2, 1.4]
+
+# A CVE on CISA's Known Exploited Vulnerabilities list is being used by attackers now.
+kev_multiplier: 2.0
+
+# Scanner severities are tuned for generic code. For a brokerage these weakness
+# classes are never below High, whatever the scanner says.
+cwe_floor:
+  CWE-78: HIGH    # OS command injection
+  CWE-89: HIGH    # SQL injection
+  CWE-502: HIGH   # deserialization of untrusted data
+  CWE-639: HIGH   # broken object-level authorization (IDOR)
+  CWE-798: HIGH   # hard-coded credentials
+  CWE-295: HIGH   # TLS certificate not validated
+
+# Score thresholds for each priority tier, checked top-down.
+tiers:
+  - {name: P1, min_score: 11}
+  - {name: P2, min_score: 6}
+  - {name: P3, min_score: 3}
+  - {name: P4, min_score: 0}
+
+# Findings that are P1 whatever their score.
+always_p1:
+  kev: true
+  secret_in_criticality_at_least: 5
+
+# Days to remediate, counted from first detection.
+sla_days: {P1: 7, P2: 30, P3: 90, P4: 180}
+
+# P1 findings cannot be risk-accepted; they must be fixed.
+acceptable_tiers: [P3, P4]
+max_acceptance_days: 90
+
+# A release is blocked when the service has any open finding that matches a rule.
+gate:
+  block_on_open_tiers: [P1]
+  block_on_kev: true
+  block_on_sla_breach: true

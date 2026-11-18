@@ -1,0 +1,27 @@
+# Every weakness deliberately planted in targets/larkspur, and which kind of
+# check is expected to find it. The eval measures how many each check caught.
+# key: "<service>:<scanner rule or package>"
+planted:
+  client-portal:B608: {what: SQL injection in sign-in, expect: sast}
+  client-portal:B324: {what: MD5 password hashing, expect: sast}
+  client-portal:B201: {what: Flask debug console enabled, expect: sast}
+  client-portal:B104: {what: binds to all interfaces, expect: sast}
+  client-portal:SECRET: {what: hard-coded session signing key, expect: credential-scan}
+  client-portal:REVIEW-AUTHZ-01: {what: statements readable by any signed-in client (IDOR), expect: review}
+  client-portal:flask: {what: vulnerable Flask pin, expect: dependency}
+  client-portal:werkzeug: {what: vulnerable Werkzeug pin, expect: dependency}
+  client-portal:jinja2: {what: vulnerable Jinja2 pin, expect: dependency}
+  money-movement:B301: {what: unpickling queue messages, expect: sast}
+  money-movement:B506: {what: unsafe yaml.load, expect: sast}
+  money-movement:B501: {what: TLS verification disabled, expect: sast}
+  money-movement:B113: {what: HTTP call without timeout, expect: sast}
+  money-movement:SECRET: {what: hard-coded ledger API key, expect: credential-scan}
+  money-movement:requests: {what: vulnerable requests pin, expect: dependency}
+  money-movement:urllib3: {what: vulnerable urllib3 pin, expect: dependency}
+  money-movement:pyyaml: {what: vulnerable PyYAML pin, expect: dependency}
+  advisor-tools:B602: {what: shell command built from client name, expect: sast}
+  advisor-tools:langflow: {what: Langflow version with known-exploited CVEs, expect: dependency}
+  reporting-batch:B306: {what: insecure temp file, expect: sast}
+  reporting-batch:B101: {what: assert used for validation, expect: sast}
+  reporting-batch:B311: {what: non-crypto random, expect: sast}
+  reporting-batch:jinja2: {what: vulnerable Jinja2 pin, expect: dependency}

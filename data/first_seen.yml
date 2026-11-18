@@ -1,0 +1,25 @@
+# Days since each finding was first detected, as of the scan snapshot.
+# In a live setup this comes from comparing each scan with the previous one.
+# Keys are "<service>:<rule or package>". Anything not listed defaults to 2.
+default: 2
+ages:
+  client-portal:B324: 41
+  client-portal:SECRET: 41
+  money-movement:SECRET: 75
+  client-portal:B201: 12
+  client-portal:B104: 12
+  client-portal:REVIEW-AUTHZ-01: 5
+  client-portal:werkzeug: 26
+  client-portal:flask: 26
+  client-portal:jinja2: 26
+  money-movement:B506: 63
+  money-movement:B501: 20
+  money-movement:requests: 75
+  money-movement:urllib3: 75
+  money-movement:pyyaml: 75
+  reporting-batch:B311: 120
+  reporting-batch:B101: 120
+  reporting-batch:B306: 70
+  reporting-batch:jinja2: 70
+  advisor-tools:langflow: 1
+  advisor-tools:B602: 1

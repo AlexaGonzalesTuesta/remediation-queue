@@ -1,0 +1,16 @@
+# Findings from human code review. Scanners cannot see these: the code is
+# syntactically fine, it just trusts the wrong thing.
+findings:
+  - service: client-portal
+    file: targets/larkspur/client-portal/app.py
+    line: 31
+    rule: REVIEW-AUTHZ-01
+    cwe: CWE-639
+    title: Any signed-in client can download any account's statements
+    severity: HIGH
+    confidence: HIGH
+    fix: >-
+      Look up the accounts owned by session["user_id"] and return 404 when
+      account_id is not one of them. Add a test that signs in as client A and
+      requests client B's statement.
+    effort: 3
