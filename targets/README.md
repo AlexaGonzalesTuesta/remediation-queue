@@ -1,6 +1,6 @@
 # Scan targets
 
-`larkspur/` is a fictional brokerage ("Larkspur Funds") made of four small services.
+`larkspur/` is a fictional fund company ("Larkspur Funds") made of four small services.
 The code is **intentionally insecure** so the scanners have something real to find.
 Nothing here is deployed or run. Do not copy it into a real project.
 

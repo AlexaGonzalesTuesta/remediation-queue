@@ -2,7 +2,7 @@
 
 Turns the output of three security scanners into one ranked fix list and a ship/block decision for every service, using the business context the scanners don't have.
 
-**Live demo: [alexagonzalestuesta.github.io/remediation-queue](https://alexagonzalestuesta.github.io/remediation-queue/)**. Click "Load sample scan." Your changes stay in your own browser.
+**Live demo: [alexagonzalestuesta.github.io/remediation-queue](https://alexagonzalestuesta.github.io/remediation-queue/)**. It opens on a sample scan. Your changes stay in your own browser.
 
 ![Remediation Queue demo](assets/demo.gif)
 
@@ -17,13 +17,13 @@ This project answers the question an application security engineer gets every Mo
 - **Context-aware ranking.** The same Jinja2 vulnerability is P2 in the internet-facing client portal and P3 in an internal reporting job, because the queue weighs exposure and how critical the service is.
 - **Real threat intel.** CVEs on CISA's Known Exploited Vulnerabilities list are always P1. The sample's Langflow pin hits five of them, which is why an "internal prototype" tops the queue.
 - **One finding per fix.** pip-audit returns 58 rows for Langflow 1.2.0, many of them the same advisory under different ids. The queue merges them into 33 distinct advisories and one row: upgrade to 1.10.3.
-- **Scanner severity is corrected where it's wrong for a brokerage.** Bandit rates the sign-in SQL injection Medium with Low confidence. The queue floors injection, deserialization, broken access control, exposed credentials and disabled TLS checks at High.
+- **Scanner severity is corrected where it's wrong for a fund company.** Bandit rates the sign-in SQL injection Medium with Low confidence. The queue floors injection, deserialization, broken access control, exposed credentials and disabled TLS checks at High.
 - **It admits what scanners can't see.** The worst flaw in the client portal (any signed-in client can download any account's statements) is found by human code review, not by any tool, and the queue takes review findings alongside scanner output.
 - **Policy is enforced, not suggested.** P1s can't be risk-accepted, accepted risks expire, and the release gate in CI uses the same rule as the dashboard.
 
 ## 2-minute tour
 
-1. Open the [live demo](https://alexagonzalestuesta.github.io/remediation-queue/) and click **Load sample scan**.
+1. Open the [live demo](https://alexagonzalestuesta.github.io/remediation-queue/). The sample scan is already loaded and ranked.
 2. Click the top finding (Langflow). The formula shows exactly why it ranks first.
 3. Click **Mark fixed**. Watch "Risk removed" and the **Release gate** count change.
 4. Go to **Scenarios** and run **Try to accept risk on a P1**, then press Submit. Policy refuses it.
@@ -108,7 +108,7 @@ data/manual_review.yml (code review findings)                      v
 | Path | Contents |
 |---|---|
 | `remediation_queue/` | Normalizer, scoring, release gate, CLI, evaluation |
-| `targets/larkspur/` | Fictional brokerage services, insecure on purpose |
+| `targets/larkspur/` | Fictional fund company services, insecure on purpose |
 | `config/` | Service catalog and remediation policy |
 | `data/` | Raw scanner output, threat-intel snapshots, review findings |
 | `docs/` | The dashboard (static HTML, CSS and JS, served by GitHub Pages) |
@@ -123,7 +123,7 @@ At Reveal Risk, a cybersecurity consulting firm, I worked on the people side of 
 
 ## How I built it
 
-I wrote a small, intentionally insecure brokerage with four services, ran real scanners against it (Bandit, detect-secrets and pip-audit), and pulled real threat intelligence from CISA's KEV catalog and the GitHub Advisory Database. The scoring policy, severity floors and SLAs are written as configuration so they can be challenged and changed without touching code. The dashboard is plain HTML, CSS and JavaScript with no build step, so it runs free on GitHub Pages and each visitor gets a private sandbox in their own browser. I used an AI coding assistant to speed up the build, and tested every command and dashboard flow before publishing.
+I wrote a small, intentionally insecure fund company with four services, ran real scanners against it (Bandit, detect-secrets and pip-audit), and pulled real threat intelligence from CISA's KEV catalog and the GitHub Advisory Database. The scoring policy, severity floors and SLAs are written as configuration so they can be challenged and changed without touching code. The dashboard is plain HTML, CSS and JavaScript with no build step, so it runs free on GitHub Pages and each visitor gets a private sandbox in their own browser. I used an AI coding assistant to speed up the build, and tested every command and dashboard flow before publishing.
 
 ## Limitations and next steps
 

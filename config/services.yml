@@ -1,4 +1,4 @@
-# Service catalog for the fictional Larkspur Funds brokerage.
+# Service catalog for the fictional Larkspur Funds, a fund company.
 # The scoring engine uses this to turn a raw scanner finding into business risk.
 #
 # criticality: 1 (low) to 5 (client money or client identity at stake)

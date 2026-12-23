@@ -22,7 +22,7 @@ criticality_multiplier: [0.6, 0.8, 1.0, 1.2, 1.4]
 # A CVE on CISA's Known Exploited Vulnerabilities list is being used by attackers now.
 kev_multiplier: 2.0
 
-# Scanner severities are tuned for generic code. For a brokerage these weakness
+# Scanner severities are tuned for generic code. For a fund company these weakness
 # classes are never below High, whatever the scanner says.
 cwe_floor:
   CWE-78: HIGH    # OS command injection

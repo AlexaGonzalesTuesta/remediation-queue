@@ -140,9 +140,9 @@
   // ---------- views ----------
   function viewEmpty() {
     return '<h1>Fix queue</h1>' +
-      '<p class="lede">Rank every security finding in a brokerage\'s code by real business risk, and see which releases are allowed to ship.</p>' +
+      '<p class="lede">Rank every security finding in a fund company\'s code by real business risk, and see which releases are allowed to ship.</p>' +
       '<div class="state"><div class="state-title">No scan loaded</div>' +
-      '<p>The sample is a scan of Larkspur Funds, a fictional brokerage with four services: a client portal, money movement, an AI advisor tool and a reporting job. Findings come from Bandit, detect-secrets, pip-audit and one human code review.</p>' +
+      '<p>The sample is a scan of Larkspur Funds, a fictional fund company with four services: a client portal, money movement, an AI advisor tool and a reporting job. Findings come from Bandit, detect-secrets, pip-audit and one human code review.</p>' +
       '<button class="btn primary" data-act="load">Load sample scan</button></div>';
   }
 
@@ -289,7 +289,7 @@
     return '<h1>Method</h1><p class="lede">How a raw scanner finding becomes a rank. Every number lives in <code>config/policy.yml</code> so a reviewer can challenge it without reading code.</p>' +
       '<dl class="method">' +
       '<dt>Risk score</dt><dd>Severity points (Critical 10, High 7, Medium 4, Low 1) × scanner confidence × exposure (internet-facing 1.5) × service criticality (0.6 to 1.4) × 2 when the CVE is on CISA\'s Known Exploited Vulnerabilities list.</dd>' +
-      '<dt>Severity floor</dt><dd>Scanners rate SQL injection, command injection, unsafe deserialization, broken access control, hard-coded credentials and disabled TLS checks as low as Medium. For a brokerage these are never below High.</dd>' +
+      '<dt>Severity floor</dt><dd>Scanners rate SQL injection, command injection, unsafe deserialization, broken access control, hard-coded credentials and disabled TLS checks as low as Medium. For a fund company these are never below High.</dd>' +
       '<dt>Always P1</dt><dd>Known-exploited vulnerabilities, and any credential committed in a service that holds client money or identity.</dd>' +
       '<dt>Tiers and SLA</dt><dd>' + ["P1", "P2", "P3", "P4"].map(function (t) { return t + ": " + p.sla_days[t] + " days"; }).join(" · ") + '</dd>' +
       '<dt>Release gate</dt><dd>Blocks a service with any open P1, any known-exploited dependency, or any open finding past its SLA.</dd>' +
@@ -554,5 +554,7 @@
   window.addEventListener("hashchange", function () { if (route() !== "queue") ui.menu = false; render(); window.scrollTo(0, 0); });
 
   onlineState();
+  // First visit opens on the sample scan. Add ?empty=1 to see the empty state.
+  if (!/[?&]empty=1/.test(location.search)) state.loaded = true;
   if (state.loaded) loadData(); else render();
 })();
